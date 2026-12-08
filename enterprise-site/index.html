@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c2b">
+  <meta name="description" content="Practical website, messaging, and customer-inquiry improvements for small businesses. Clear scope. Careful execution.">
+  <title>Crousian Enterprises — Clearer digital business</title>
+  <style>
+    :root{--ink:#152235;--muted:#607084;--paper:#f6f8fb;--white:#fff;--navy:#101c2b;--blue:#2559a6;--blue2:#3977c9;--line:#e2e8f0;--gold:#d7b77a;--radius:22px;--shadow:0 18px 55px rgba(16,28,43,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .top{background:var(--navy);color:#dce7f5;font-size:13px;letter-spacing:.04em}.top .wrap{display:flex;justify-content:space-between;gap:20px;padding:10px 0}
+    header{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:750;letter-spacing:-.03em}.mark{width:38px;height:38px;border-radius:12px;background:var(--navy);display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:23px}
+    .brand small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:650;margin-top:-3px}
+    .navlinks{display:flex;align-items:center;gap:28px;font-size:14px;color:#4c5d71}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--blue)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;transition:.2s}
+    .btn.primary{background:var(--blue);color:white;box-shadow:0 8px 20px rgba(37,89,166,.2)}.btn.primary:hover{background:#194986;transform:translateY(-1px)}
+    .btn.secondary{border:1px solid #cbd6e3;color:var(--ink);background:white}.btn.secondary:hover{border-color:var(--blue);color:var(--blue)}
+    .hero{background:radial-gradient(circle at 85% 12%,rgba(57,119,201,.24),transparent 32%),linear-gradient(125deg,#101c2b 0%,#172c43 64%,#1b3d60 100%);color:white;padding:100px 0 94px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+    .eyebrow{color:#c9d9ec;text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:750;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+    h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(46px,6vw,72px);line-height:1.04;letter-spacing:-.045em;margin:22px 0}
+    .hero p{color:#d0dbea;font-size:18px;line-height:1.75;max-width:620px;margin:0 0 30px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero .secondary{background:transparent;border-color:#60758c;color:#fff}
+    .hero-note{font-size:12px!important;color:#aebfd2!important;margin-top:22px!important}
+    .visual{position:relative;min-height:350px;display:grid;place-items:center}
+    .orbit{position:absolute;width:320px;height:320px;border:1px solid rgba(255,255,255,.15);border-radius:50%}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;inset:28px}.orbit:after{inset:62px}
+    .panel{position:relative;width:min(100%,360px);background:#fff;color:var(--ink);border-radius:20px;padding:25px;box-shadow:0 28px 80px rgba(0,0,0,.28);transform:rotate(-2deg)}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}.panel-head b{font-size:13px}.dot{width:8px;height:8px;background:#4caa82;border-radius:50%;display:inline-block;margin-right:6px}
+    .metric{font-family:Georgia,serif;font-size:30px;line-height:1.2}.metric-label{font-size:11px;color:var(--muted);margin-top:3px}.bar{height:7px;background:#e9eef5;border-radius:10px;margin:10px 0 18px;overflow:hidden}.bar span{display:block;height:100%;width:78%;background:linear-gradient(90deg,var(--blue),#78a8e2);border-radius:10px}
+    .minirow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#526174;margin:12px 0}.pill{background:#edf4fc;color:var(--blue);padding:5px 9px;border-radius:99px;font-size:10px;font-weight:700}
+    .trust{background:white;border-bottom:1px solid var(--line)}.trust .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:24px 0}.trust-item{display:flex;align-items:center;gap:12px;color:#516175;font-size:13px}.trust-icon{width:34px;height:34px;border-radius:10px;background:#edf3fa;color:var(--blue);display:grid;place-items:center;font-weight:800}
+    section{padding:88px 0}.section-head{max-width:680px;margin-bottom:42px}.kicker{color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:800}.section-head h2{font:500 clamp(34px,4vw,48px)/1.13 Georgia,serif;letter-spacing:-.035em;margin:12px 0}.section-head p{color:var(--muted);font-size:17px;margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 6px 24px rgba(16,28,43,.035)}.card-number{font:italic 15px Georgia;color:var(--blue)}.card h3{font-size:19px;margin:18px 0 8px;letter-spacing:-.02em}.card p{font-size:14px;color:var(--muted);margin:0}.card ul{padding:0 0 0 18px;color:#526174;font-size:13px;margin:18px 0 0}.card li{padding:4px 0}
+    .process{background:#eaf0f7}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.step{border-top:1px solid #c7d3e0;padding-top:18px}.step b{font:500 28px Georgia;color:var(--blue)}.step h3{font-size:17px;margin:12px 0 6px}.step p{font-size:14px;color:var(--muted);margin:0}
+    .offer{background:var(--navy);color:white}.offer-grid{display:grid;grid-template-columns:1fr .72fr;gap:60px;align-items:center}.offer h2{font:500 clamp(36px,4vw,50px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:12px 0 18px}.offer p{color:#c3d0df;max-width:600px}.price-card{background:white;color:var(--ink);border-radius:20px;padding:28px;box-shadow:var(--shadow)}.price-card .price{font:500 48px Georgia;letter-spacing:-.04em}.price-card small{color:var(--muted)}.price-card ul{padding-left:18px;color:#526174;font-size:14px}.price-card .btn{width:100%;margin-top:8px}
+    .about-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px;align-items:start}.about-stamp{background:#eaf0f7;border-radius:var(--radius);padding:32px}.about-stamp strong{font:500 32px Georgia;display:block}.about-stamp span{font-size:12px;color:var(--muted)}.about-copy h2{font:500 40px/1.1 Georgia,serif;margin:0 0 18px}.about-copy p{color:var(--muted)}
+    .contact{background:#eaf0f7}.contact-box{background:white;border:1px solid var(--line);border-radius:26px;padding:44px;display:flex;align-items:center;justify-content:space-between;gap:30px}.contact-box h2{font:500 38px/1.1 Georgia,serif;margin:0 0 10px}.contact-box p{color:var(--muted);margin:0}
+    footer{background:#0b1521;color:#b7c4d2;padding:30px 0;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot a{color:#d9e5f2}
+    @media(max-width:800px){.hero-grid,.offer-grid,.about-grid{grid-template-columns:1fr;gap:40px}.visual{min-height:300px}.cards,.steps{grid-template-columns:1fr}.trust .wrap{grid-template-columns:1fr;gap:14px}.navlinks{display:none}.hero{padding:72px 0}.contact-box{align-items:flex-start;flex-direction:column;padding:30px}.foot{align-items:flex-start;flex-direction:column}section{padding:68px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="top"><div class="wrap"><span>Practical digital support for small businesses</span><span>San Antonio, Texas · Remote-friendly</span></div></div>
+  <header><nav class="wrap">
+    <a class="brand" href="#top"><span class="mark">C</span><span>Crousian Enterprises<small>Clear work. Useful outcomes.</small></span></a>
+    <div class="navlinks"><a href="#services">Services</a><a href="#process">How it works</a><a href="#about">About</a></div>
+    <a class="btn primary" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
+  </nav></header>
+  <main id="top">
+    <section class="hero"><div class="wrap hero-grid">
+      <div><div class="eyebrow">Independent business services</div>
+        <h1>Make your digital first impression work harder.</h1>
+        <p>Clearer websites. Stronger customer messaging. Simpler ways for people to contact you and take the next step. Practical improvements for businesses that would rather get on with the work.</p>
+        <div class="hero-actions"><a class="btn primary" href="#contact">Tell us what needs fixing <span aria-hidden="true">→</span></a><a class="btn secondary" href="#services">Explore services</a></div>
+        <p class="hero-note">Focused projects. Plain-language recommendations. No inflated promises.</p>
+      </div>
+      <div class="visual" aria-hidden="true"><div class="orbit"></div><div class="panel">
+        <div class="panel-head"><b>Digital presence review</b><span class="pill">A clearer path</span></div>
+        <div class="metric">Find it.</div><div class="metric-label">Make the business easy to understand</div><div class="bar"><span></span></div>
+        <div class="minirow"><span>Explain the service</span><b>Clearly</b></div>
+        <div class="minirow"><span>Show the next step</span><b>Simply</b></div>
+        <div class="minirow"><span>Check every detail</span><b><span class="dot"></span>Before delivery</b></div>
+      </div></div>
+    </div></section>
+    <div class="trust"><div class="wrap">
+      <div class="trust-item"><span class="trust-icon">01</span><span>Clear scope before work begins</span></div>
+      <div class="trust-item"><span class="trust-icon">02</span><span>Human-reviewed deliverables</span></div>
+      <div class="trust-item"><span class="trust-icon">03</span><span>Practical work, no long-term lock-in</span></div>
+    </div></div>
+    <section id="services"><div class="wrap">
+      <div class="section-head"><div class="kicker">What we improve</div><h2>Small changes that remove friction.</h2><p>We focus on the parts of a business's digital presence that help customers understand the offer, trust what they see, and make contact.</p></div>
+      <div class="cards">
+        <article class="card"><div class="card-number">01 / Website clarity</div><h3>Make the message land.</h3><p>Improve the words and structure customers encounter first, without inventing claims or changing what your business actually does.</p><ul><li>Homepage and service-page copy</li><li>Clear calls to action</li><li>Mobile-first content review</li></ul></article>
+        <article class="card"><div class="card-number">02 / Customer inquiries</div><h3>Make the next step obvious.</h3><p>Find avoidable obstacles between a visitor's question and your team's response.</p><ul><li>Contact and estimate-request flow</li><li>Inquiry acknowledgement templates</li><li>Practical follow-up workflows</li></ul></article>
+        <article class="card"><div class="card-number">03 / Online consistency</div><h3>Make the details agree.</h3><p>Review the public-facing information customers use to identify and contact your business.</p><ul><li>Website and profile consistency</li><li>Business information checks</li><li>Prioritized correction list</li></ul></article>
+      </div>
+    </div></section>
+    <section class="process" id="process"><div class="wrap">
+      <div class="section-head"><div class="kicker">A straightforward process</div><h2>No mystery. No unnecessary machinery.</h2><p>Every project starts with the actual problem and ends with something you can review and use.</p></div>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>We look closely.</h3><p>We review the current website or customer journey and identify specific issues—not generic best-practice filler.</p></div>
+        <div class="step"><b>02</b><h3>You approve the scope.</h3><p>You receive a concise description of the work, deliverables, price, and timing before anything billable begins.</p></div>
+        <div class="step"><b>03</b><h3>We deliver and check.</h3><p>Work is reviewed for accuracy, clarity, and usability, then handed over in a format your business can keep.</p></div>
+      </div>
+    </div></section>
+    <section class="offer"><div class="wrap offer-grid">
+      <div><div class="eyebrow">A simple place to start</div><h2>Homepage clarity cleanup</h2><p>A focused review and rewrite of your homepage's key customer-facing sections. Ideal when the business is good at what it does, but the website doesn't explain it well enough.</p><p>You'll see the exact scope before approving the work. No subscription and no surprise add-ons.</p></div>
+      <div class="price-card"><small>Fixed-scope starter project</small><div class="price">$149</div><small>One-time · USD</small><ul><li>Review of the current homepage</li><li>Rewritten opening and service messaging</li><li>Clearer contact / estimate call to action</li><li>One revision after your review</li></ul><a class="btn primary" href="mailto:jeremiah.crouse@icloud.com?subject=Homepage%20clarity%20cleanup">Ask about the $149 cleanup ↗</a></div>
+    </div></section>
+    <section id="about"><div class="wrap about-grid">
+      <div class="about-stamp"><strong>Thoughtful by design.</strong><span>Independent work · San Antonio, TX</span></div>
+      <div class="about-copy"><div class="kicker">About Crousian Enterprises</div><h2>Careful work, with the details taken seriously.</h2><p>Crousian Enterprises is an independent business-services operation focused on practical digital improvements for small businesses. The goal is straightforward: understand the real issue, do the work carefully, and leave the customer with something useful.</p><p>AI tools may assist with research and drafting. Every deliverable is reviewed by a person for factual accuracy, tone, and fit before it is handed over. We do not publish invented testimonials, unsupported performance claims, or work we have not checked.</p></div>
+    </div></section>
+    <section class="contact" id="contact"><div class="wrap"><div class="contact-box"><div><div class="kicker">Start a conversation</div><h2>What would you like to improve?</h2><p>Send a short note about your business and what isn't working. We'll reply with a practical next step.</p></div><a class="btn primary" href="mailto:jeremiah.crouse@icloud.com?subject=Business%20website%20inquiry">Email Crousian Enterprises ↗</a></div></div></section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year">2026</span> Crousian Enterprises. All rights reserved.</span><span>Independent business services · <a href="mailto:jeremiah.crouse@icloud.com">Contact</a></span></div></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
